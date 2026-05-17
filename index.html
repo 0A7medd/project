@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mini Projects</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial;
+    }
+
+    body{
+      background:#0f172a;
+      color:white;
+      padding:30px;
+    }
+
+    h1{
+      margin-bottom:20px;
+      text-align:center;
+    }
+
+    section{
+      background:#111827;
+      padding:20px;
+      border-radius:15px;
+      margin-bottom:30px;
+    }
+
+    h2{
+      margin-bottom:15px;
+      color:#38bdf8;
+    }
+
+    button{
+      padding:10px 15px;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      margin-left:5px;
+    }
+
+    input{
+      padding:10px;
+      width:250px;
+      border:none;
+      border-radius:8px;
+    }
+
+    /* ================= TO DO ================= */
+
+    .task{
+      background:#1f2937;
+      margin-top:10px;
+      padding:10px;
+      border-radius:10px;
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    /* ================= COLORS ================= */
+
+    .palette{
+      display:flex;
+      gap:10px;
+      margin-top:20px;
+      flex-wrap:wrap;
+    }
+
+    .colorBox{
+      width:120px;
+      height:120px;
+      border-radius:12px;
+
+      display:flex;
+      justify-content:center;
+      align-items:end;
+
+      padding-bottom:10px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    /* ================= TABLE ================= */
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:20px;
+    }
+
+    th, td{
+      border:1px solid #444;
+      padding:12px;
+      text-align:center;
+    }
+
+    th{
+      background:#2563eb;
+    }
+
+    tr:nth-child(even){
+      background:#1f2937;
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>JavaScript Mini Projects</h1>
+
+  <!-- ================= TO DO LIST ================= -->
+
+  <section>
+
+    <h2>1 - To Do List</h2>
+
+    <input type="text" id="taskInput" placeholder="Enter task">
+
+    <button onclick="addTask()">Add</button>
+
+    <div id="taskList"></div>
+
+  </section>
+
+  <!-- ================= COLOR PALETTE ================= -->
+
+  <section>
+
+    <h2>2 - Color Palette Generator</h2>
+
+    <button onclick="generatePalette()">Generate Colors</button>
+
+    <div class="palette" id="palette"></div>
+
+  </section>
+
+  <!-- ================= TABLE GENERATOR ================= -->
+
+  <section>
+
+    <h2>3 - Table Generator</h2>
+
+    <table id="myTable"></table>
+
+  </section>
+
+  <script>
+
+    /* ===================================================
+                      TO DO LIST
+    =================================================== */
+
+    let tasks = [];
+
+    function renderTasks(){
+
+      const taskList = document.getElementById("taskList");
+
+      taskList.innerHTML = "";
+
+      tasks.forEach((task,index)=>{
+
+        taskList.innerHTML += `
+        
+          <div class="task">
+
+            <span>${task}</span>
+
+            <div>
+              <button onclick="editTask(${index})">Edit</button>
+
+              <button onclick="deleteTask(${index})">
+                Delete
+              </button>
+            </div>
+
+          </div>
+
+        `;
+      });
+
+    }
+
+    function addTask(){
+
+      const input = document.getElementById("taskInput");
+
+      if(input.value !== ""){
+
+        tasks.push(input.value);
+
+        input.value = "";
+
+        renderTasks();
+
+      }
+
+    }
+
+    function editTask(index){
+
+      const newTask = prompt("Edit Task", tasks[index]);
+
+      if(newTask !== null){
+
+        tasks[index] = newTask;
+
+        renderTasks();
+
+      }
+
+    }
+
+    function deleteTask(index){
+
+      tasks.splice(index,1);
+
+      renderTasks();
+
+    }
+
+    /* ===================================================
+                    COLOR PALETTE
+    =================================================== */
+
+    function randomColor(){
+
+      const letters = "0123456789ABCDEF";
+
+      let color = "#";
+
+      for(let i=0; i<6; i++){
+
+        color += letters[Math.floor(Math.random()*16)];
+
+      }
+
+      return color;
+
+    }
+
+    function generatePalette(){
+
+      const palette = document.getElementById("palette");
+
+      palette.innerHTML = "";
+
+      for(let i=0; i<5; i++){
+
+        const color = randomColor();
+
+        const box = document.createElement("div");
+
+        box.classList.add("colorBox");
+
+        box.style.background = color;
+
+        box.innerText = color;
+
+        box.onclick = function(){
+
+          navigator.clipboard.writeText(color);
+
+          alert("Copied: " + color);
+
+        }
+
+        palette.appendChild(box);
+
+      }
+
+    }
+
+    /* ===================================================
+                    TABLE GENERATOR
+    =================================================== */
+
+    const data = [
+
+      {
+        id:1,
+        name:"Ahmed",
+        role:"Developer"
+      },
+
+      {
+        id:2,
+        name:"Ali",
+        role:"Designer"
+      },
+
+      {
+        id:3,
+        name:"Omar",
+        role:"Manager"
+      },
+
+      {
+        id:4,
+        name:"Youssef",
+        role:"QA"
+      }
+
+    ];
+
+    function generateTable(){
+
+      const table = document.getElementById("myTable");
+
+      table.innerHTML = `
+      
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Role</th>
+        </tr>
+
+      `;
+
+      data.forEach(person=>{
+
+        table.innerHTML += `
+        
+          <tr>
+            <td>${person.id}</td>
+            <td>${person.name}</td>
+            <td>${person.role}</td>
+          </tr>
+
+        `;
+
+      });
+
+    }
+
+    generateTable();
+
+  </script>
+
+</body>
+</html>
